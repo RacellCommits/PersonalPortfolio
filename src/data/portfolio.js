@@ -5,6 +5,12 @@
    add / remove / reorder items without touching a single component.
    ========================================================================== */
 
+/* Public-folder assets (the project images and the resume PDF) are copied out
+   of /public untouched, so Vite cannot rewrite their URLs the way it does for
+   files in index.html. BASE_URL keeps them working when the site is served
+   from a subpath — GitHub Pages serves this one from /PersonalPortfolio/. */
+const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 /* --------------------------------------------------------------------------
    1. PROFILE  →  name, role, links, resume
    -------------------------------------------------------------------------- */
@@ -21,7 +27,7 @@ export const profile = {
   location: "Remote · UTC+2",
   availability: "Open to new opportunities",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
-  resumeUrl: "/resume.pdf",
+  resumeUrl: publicUrl("resume.pdf"),
 };
 
 /* Quick numbers shown in the hero card */
@@ -150,7 +156,7 @@ export const projects = [
     tagline: "Self-serve analytics for product teams",
     description:
       "A warehouse-native reporting suite that turns 40M+ daily events into sub-second dashboards. Includes a query builder, saved views and role-based access behind one typed API.",
-    image: "/img/northwind.jpg",
+    image: publicUrl("img/northwind.jpg"),
     tech: ["Next.js", "TypeScript", "D3.js", "ClickHouse"],
     live: "https://example.com",
     repo: "https://github.com/RacellCommits",
@@ -164,7 +170,7 @@ export const projects = [
     tagline: "Real-time team health, without the meetings",
     description:
       "A live workspace where squads log focus, blockers and wins. Realtime presence plus a weekly digest keeps managers out of the way.",
-    image: "/img/pulse.jpg",
+    image: publicUrl("img/pulse.jpg"),
     tech: ["React", "Socket.IO", "Redis", "Node.js"],
     live: "https://example.com",
     repo: "https://github.com/RacellCommits",
@@ -176,7 +182,7 @@ export const projects = [
     tagline: "A 60-component design system",
     description:
       "Accessible, themeable React primitives with tokens, docs and visual regression tests. Adopted by four internal products and cut new-screen build time roughly in half.",
-    image: "/img/atlas.jpg",
+    image: publicUrl("img/atlas.jpg"),
     tech: ["React", "TypeScript", "Storybook", "Vitest"],
     live: "https://example.com",
     repo: "https://github.com/RacellCommits",
@@ -188,7 +194,7 @@ export const projects = [
     tagline: "Route planning for low-emission fleets",
     description:
       "A FastAPI service that scores delivery routes by CO₂ output and travel time, wrapped in a map-first interface dispatchers actually use.",
-    image: "/img/ecoroute.jpg",
+    image: publicUrl("img/ecoroute.jpg"),
     tech: ["Python", "FastAPI", "PostGIS", "Mapbox"],
     live: "https://example.com",
     repo: "https://github.com/RacellCommits",
