@@ -34,9 +34,9 @@ const section = (title) => {
   y -= 8;
 };
 
-text("Raanan Mold", { size: 24, bold: true, gray: 0.05, gap: 18 });
+text("Racell M. Celerio", { size: 24, bold: true, gray: 0.05, gap: 18 });
 text("Full-Stack Developer & Data Analyst", { size: 11, gray: 0.35, gap: 14 });
-text("hello@raanan.dev  ·  Remote (UTC+2)  ·  github.com/RacellCommits", { size: 9, gray: 0.4, gap: 20 });
+text("racell.celerio@lspu.edu.ph  ·  Remote (UTC+2)  ·  github.com/RacellCommits", { size: 9, gray: 0.4, gap: 20 });
 rule();
 
 section("Profile");

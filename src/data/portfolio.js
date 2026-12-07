@@ -15,15 +15,15 @@ const publicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
    1. PROFILE  →  name, role, links, resume
    -------------------------------------------------------------------------- */
 export const profile = {
-  name: "Raanan Mold",
-  firstName: "Raanan",
-  lastName: "Mold",
-  initials: "RM",
+  name: "Racell M. Celerio",
+  firstName: "Racell M.",
+  lastName: "Celerio",
+  initials: "RC",
   role: "Full-Stack Developer & Data Analyst",
   // Two sentences max — this is the hero value proposition.
   valueProp:
     "I build fast, accessible web products and turn messy data into decisions that ship. Four years of shipping interfaces people actually enjoy using, backed by a decade of curiosity about how things work.",
-  email: "hello@raanan.dev",
+  email: "racell.celerio@lspu.edu.ph",
   location: "Remote · UTC+2",
   availability: "Open to new opportunities",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
@@ -47,7 +47,7 @@ export const socials = [
   { label: "GitHub", href: "https://github.com/RacellCommits", icon: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle", icon: "linkedin" },
   { label: "X / Twitter", href: "https://x.com/your-handle", icon: "x" },
-  { label: "Email", href: "mailto:hello@raanan.dev", icon: "mail" },
+  { label: "Email", href: "mailto:racell.celerio@lspu.edu.ph", icon: "mail" },
 ];
 
 /* --------------------------------------------------------------------------
