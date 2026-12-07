@@ -1,0 +1,237 @@
+import { useCallback, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import Icon from "./Icons";
+import { profile } from "../data/portfolio";
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Glass lightbox for a certificate.
+ * Accessibility: role="dialog" + aria-modal, Escape closes, focus is trapped
+ * inside the panel, body scroll is locked and focus returns to the card.
+ */
+export default function CertificateModal({ certificate, onClose }) {
+  const panelRef = useRef(null);
+  const closeRef = useRef(null);
+  const isOpen = Boolean(certificate);
+
+  const handleKeyDown = useCallback(
+    (event) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onClose();
+        return;
+      }
+
+      // Keep Tab focus inside the dialog
+      if (event.key !== "Tab" || !panelRef.current) return;
+      const nodes = Array.from(panelRef.current.querySelectorAll(FOCUSABLE)).filter(
+        (node) => node.offsetParent !== null
+      );
+      if (nodes.length === 0) return;
+
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    },
+    [onClose]
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    // Move focus into the dialog once it has mounted.
+    const frame = window.requestAnimationFrame(() => closeRef.current?.focus());
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+    };
+  }, [isOpen, handleKeyDown]);
+
+  return (
+    <AnimatePresence>
+      {isOpen ? (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-night/75 backdrop-blur-md"
+            aria-hidden="true"
+          />
+
+          {/* Panel */}
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
+            aria-describedby="certificate-modal-desc"
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="glass relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-5 shadow-2xl sm:p-7"
+          >
+            <div className="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <p className="eyebrow">Credential</p>
+                <h3
+                  id="certificate-modal-title"
+                  className="mt-2 font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-xl"
+                >
+                  {certificate.title}
+                </h3>
+              </div>
+
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Close certificate"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.05] text-muted transition-colors hover:border-white/25 hover:text-ink"
+              >
+                <Icon name="close" className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {/* Full certificate preview (rendered in DOM — swap for an <img> if you upload a scan) */}
+              <div
+                className="relative overflow-hidden rounded-2xl border border-white/12 p-5"
+                style={{
+                  backgroundImage: `linear-gradient(155deg, ${certificate.accent}26, rgba(255,255,255,0.03) 55%), radial-gradient(120% 100% at 100% 100%, ${certificate.accent}18, transparent 60%)`,
+                }}
+              >
+                <div className="flex items-start justify-between">
+                  <span
+                    className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/10 font-display text-sm font-bold"
+                    style={{ color: certificate.accent }}
+                  >
+                    {certificate.issuer
+                      .split(" ")
+                      .slice(0, 2)
+                      .map((word) => word[0])
+                      .join("")}
+                  </span>
+                  <Icon
+                    name="verified"
+                    className="h-5 w-5"
+                    style={{ color: certificate.accent }}
+                  />
+                </div>
+
+                <p className="mt-7 font-mono text-[9px] uppercase tracking-[0.2em] text-haze">
+                  This certifies that
+                </p>
+                <p className="mt-1.5 font-display text-xl font-semibold tracking-tight text-ink">
+                  {profile.name}
+                </p>
+                <p className="mt-2 text-[11.5px] text-muted">has successfully completed</p>
+                <p className="mt-1 font-display text-[14px] font-medium leading-snug text-ink">
+                  {certificate.title}
+                </p>
+
+                <div className="mt-7 flex items-end justify-between gap-3 border-t border-white/10 pt-3.5">
+                  <div>
+                    <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-haze">
+                      Issued
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] text-ink">{certificate.issued}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-haze">
+                      Credential ID
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] text-ink">
+                      {certificate.credentialId}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details */}
+              <div className="flex flex-col">
+                <dl className="space-y-3.5">
+                  <div>
+                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                      Issuing organisation
+                    </dt>
+                    <dd className="mt-1 text-[13px] text-ink">{certificate.issuer}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                      Issue date
+                    </dt>
+                    <dd className="mt-1 flex items-center gap-2 text-[13px] text-ink">
+                      <Icon name="calendar" className="h-3.5 w-3.5 text-haze" />
+                      {certificate.issued}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                      Credential ID
+                    </dt>
+                    <dd className="mt-1 break-all font-mono text-[12px] text-ink">
+                      {certificate.credentialId}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5">
+                  <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                    Skills validated
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {certificate.skills.map((skill) => (
+                      <li
+                        key={skill}
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300"
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p id="certificate-modal-desc" className="mt-5 text-[12px] leading-relaxed text-muted">
+                  Issued to {profile.name} on {certificate.issued}. Use the verification link to
+                  confirm this credential directly with {certificate.issuer}.
+                </p>
+
+                <a
+                  href={certificate.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn btn-primary btn-sm mt-auto w-full sm:w-auto"
+                >
+                  Verify Credential
+                  <Icon name="external" className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
