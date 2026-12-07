@@ -26,7 +26,7 @@ export const profile = {
   email: "racell.celerio@lspu.edu.ph",
   phone: "+639481996309",
   phoneDisplay: "+63 948 199 6309",
-  location: "Remote · UTC+2",
+  location: "Remote · UTC+8",
   availability: "Open to new opportunities",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
   resumeUrl: publicUrl("resume.pdf"),
@@ -73,7 +73,7 @@ export const about = {
   ],
   // Small key/value list in the facts card
   facts: [
-    { label: "Based in", value: "Remote — UTC+2" },
+    { label: "Based in", value: "Remote — UTC+8" },
     { label: "Focus", value: "Product engineering & analytics" },
     { label: "Experience", value: "4+ years professional" },
     { label: "Languages", value: "English, Hebrew" },
