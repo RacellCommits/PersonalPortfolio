@@ -34,13 +34,9 @@ export const profile = {
 
 /* Quick numbers shown in the hero card */
 export const heroStats = [
-  { label: "Years building", value: "4+" },
-  { label: "Projects shipped", value: "30+" },
+  { label: "Years of experience", value: "2" },
   { label: "Certifications", value: "4" },
 ];
-
-/* The "Currently" line in the hero card */
-export const currentFocus = "Leading the analytics platform at a Series A fintech";
 
 /* --------------------------------------------------------------------------
    2. SOCIAL LINKS  →  icon must match a key in src/components/Icons.jsx
@@ -75,7 +71,7 @@ export const about = {
   facts: [
     { label: "Based in", value: "Remote — UTC+8" },
     { label: "Focus", value: "Product engineering & analytics" },
-    { label: "Experience", value: "4+ years professional" },
+    { label: "Experience", value: "2 years professional" },
     { label: "Languages", value: "English, Hebrew" },
   ],
   // Vertical timeline — add or remove milestones freely

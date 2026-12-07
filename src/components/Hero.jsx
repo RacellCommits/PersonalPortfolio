@@ -1,7 +1,7 @@
 import Icon from "./Icons";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
-import { currentFocus, heroStats, profile, socials } from "../data/portfolio";
+import { heroStats, profile, socials } from "../data/portfolio";
 
 /**
  * Hero — name, role, two-sentence value proposition, primary CTAs, socials,
@@ -110,7 +110,7 @@ export default function Hero() {
               </span>
             </div>
 
-            <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
+            <dl className="mt-7 grid grid-cols-2 gap-3 border-t border-white/10 pt-6">
               {heroStats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="min-h-6 font-mono text-[9.5px] uppercase leading-tight tracking-[0.14em] text-haze">
@@ -127,10 +127,6 @@ export default function Hero() {
               <p className="flex items-center gap-2.5 text-muted">
                 <Icon name="pin" className="h-4 w-4 text-haze" />
                 {profile.location}
-              </p>
-              <p className="flex items-center gap-2.5 text-muted">
-                <Icon name="briefcase" className="h-4 w-4 text-haze" />
-                <span className="truncate">{currentFocus}</span>
               </p>
             </div>
 
