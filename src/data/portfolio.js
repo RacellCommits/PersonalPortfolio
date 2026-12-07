@@ -45,8 +45,10 @@ export const currentFocus = "Leading the analytics platform at a Series A fintec
    -------------------------------------------------------------------------- */
 export const socials = [
   { label: "GitHub", href: "https://github.com/RacellCommits", icon: "github" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle", icon: "linkedin" },
-  { label: "X / Twitter", href: "https://x.com/your-handle", icon: "x" },
+  // Add these back once the profiles exist — until then no icon is shown, because a link to a
+  // guessed handle is worse than no link at all. Uncomment and drop in the real URL:
+  // { label: "LinkedIn", href: "https://www.linkedin.com/in/YOUR-HANDLE", icon: "linkedin" },
+  // { label: "X / Twitter", href: "https://x.com/YOUR-HANDLE", icon: "x" },
   { label: "Email", href: "mailto:racell.celerio@lspu.edu.ph", icon: "mail" },
 ];
 
@@ -147,7 +149,7 @@ export const skills = [
    `image`  : put thumbnails in /public/img and reference them from the root.
    `span`   : how many columns the card takes on the lg bento grid (6 columns).
    `featured`: marks the large card (bigger type, image on top).
-   `live` / `repo`: replace with your real URLs.
+   `live` / `repo`: real URLs, or null to hide that button (no placeholder links ship).
    -------------------------------------------------------------------------- */
 export const projects = [
   {
@@ -158,8 +160,8 @@ export const projects = [
       "A warehouse-native reporting suite that turns 40M+ daily events into sub-second dashboards. Includes a query builder, saved views and role-based access behind one typed API.",
     image: publicUrl("img/northwind.jpg"),
     tech: ["Next.js", "TypeScript", "D3.js", "ClickHouse"],
-    live: "https://example.com",
-    repo: "https://github.com/RacellCommits",
+    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
+    repo: null, // TODO: repository URL — null hides the button
     span: "lg:col-span-4",
     featured: true,
     year: "2026",
@@ -172,8 +174,8 @@ export const projects = [
       "A live workspace where squads log focus, blockers and wins. Realtime presence plus a weekly digest keeps managers out of the way.",
     image: publicUrl("img/pulse.jpg"),
     tech: ["React", "Socket.IO", "Redis", "Node.js"],
-    live: "https://example.com",
-    repo: "https://github.com/RacellCommits",
+    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
+    repo: null, // TODO: repository URL — null hides the button
     span: "lg:col-span-2",
   },
   {
@@ -184,8 +186,8 @@ export const projects = [
       "Accessible, themeable React primitives with tokens, docs and visual regression tests. Adopted by four internal products and cut new-screen build time roughly in half.",
     image: publicUrl("img/atlas.jpg"),
     tech: ["React", "TypeScript", "Storybook", "Vitest"],
-    live: "https://example.com",
-    repo: "https://github.com/RacellCommits",
+    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
+    repo: null, // TODO: repository URL — null hides the button
     span: "lg:col-span-3",
   },
   {
@@ -196,8 +198,8 @@ export const projects = [
       "A FastAPI service that scores delivery routes by CO₂ output and travel time, wrapped in a map-first interface dispatchers actually use.",
     image: publicUrl("img/ecoroute.jpg"),
     tech: ["Python", "FastAPI", "PostGIS", "Mapbox"],
-    live: "https://example.com",
-    repo: "https://github.com/RacellCommits",
+    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
+    repo: null, // TODO: repository URL — null hides the button
     span: "lg:col-span-3",
   },
 ];

@@ -11,7 +11,7 @@ export default function Projects() {
         <SectionHeading
           eyebrow="Projects"
           title="Selected work."
-          description="A few builds that show how I think about product, performance and data. Every card links to a live demo and source."
+          description="A few builds that show how I think about product, performance and data."
         />
 
         <div className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-6">
@@ -71,12 +71,15 @@ export default function Projects() {
                       <p className="mt-1 text-[12.5px] text-glow/80">{project.tagline}</p>
                     </div>
 
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-muted transition-all duration-300 group-hover:border-glow/40 group-hover:text-ink"
-                    >
-                      <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
-                    </span>
+                    {/* Only shown when the card actually links somewhere — an arrow implies a link */}
+                    {project.live || project.repo ? (
+                      <span
+                        aria-hidden="true"
+                        className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-muted transition-all duration-300 group-hover:border-glow/40 group-hover:text-ink"
+                      >
+                        <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
+                      </span>
+                    ) : null}
                   </div>
 
                   <p className="mt-3 text-[13px] leading-relaxed text-muted">
@@ -95,28 +98,36 @@ export default function Projects() {
                     ))}
                   </ul>
 
-                  {/* Links */}
-                  <div className="mt-auto flex items-center gap-4 pt-5">
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink transition-colors hover:text-glow"
-                    >
-                      Live Demo
-                      <Icon name="external" className="h-3.5 w-3.5" />
-                    </a>
-                    <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted transition-colors hover:text-ink"
-                    >
-                      <Icon name="github" className="h-3.5 w-3.5" />
-                      GitHub
-                    </a>
-                  </div>
+                  {/* Links — an action only renders when the project has a real URL */}
+                  {project.live || project.repo ? (
+                    <div className="mt-auto flex items-center gap-4 pt-5">
+                      {project.live ? (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink transition-colors hover:text-glow"
+                        >
+                          Live Demo
+                          <Icon name="external" className="h-3.5 w-3.5" />
+                        </a>
+                      ) : null}
+                      {project.live && project.repo ? (
+                        <span aria-hidden="true" className="h-3 w-px bg-white/15" />
+                      ) : null}
+                      {project.repo ? (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted transition-colors hover:text-ink"
+                        >
+                          <Icon name="github" className="h-3.5 w-3.5" />
+                          GitHub
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
               </article>
             </Reveal>
