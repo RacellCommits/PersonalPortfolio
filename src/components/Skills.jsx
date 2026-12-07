@@ -54,7 +54,7 @@ export default function Skills() {
           <div
             role="tablist"
             aria-label="Filter skills by category"
-            className="glass flex w-full snap-x gap-1 overflow-x-auto rounded-2xl p-1.5 [scrollbar-width:none] sm:w-auto sm:rounded-full"
+            className="glass flex w-full flex-wrap gap-1 rounded-2xl p-1.5 sm:w-auto sm:flex-nowrap sm:rounded-full"
           >
             {skillCategories.map((category, index) => {
               const isActive = category.id === activeCategory;
@@ -72,7 +72,7 @@ export default function Skills() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveCategory(category.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`relative shrink-0 snap-start rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors duration-300 ${
+                  className={`relative shrink-0 rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors duration-300 ${
                     isActive ? "text-night" : "text-muted hover:text-ink"
                   }`}
                 >

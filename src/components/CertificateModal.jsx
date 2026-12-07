@@ -90,9 +90,9 @@ export default function CertificateModal({ certificate, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="glass relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-5 shadow-2xl sm:p-7"
+            className="glass relative flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl shadow-2xl"
           >
-            <div className="mb-5 flex items-start justify-between gap-4">
+            <div className="flex shrink-0 items-start justify-between gap-4 p-5 pb-4 sm:p-7 sm:pb-4">
               <div>
                 <p className="eyebrow">Credential</p>
                 <h3
@@ -114,7 +114,7 @@ export default function CertificateModal({ certificate, onClose }) {
               </button>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:px-7 sm:pb-7">
               {/* Full certificate preview (rendered in DOM — swap for an <img> if you upload a scan) */}
               <div
                 className="relative overflow-hidden rounded-2xl border border-white/12 p-5"
@@ -217,17 +217,20 @@ export default function CertificateModal({ certificate, onClose }) {
                   Issued to {profile.name} on {certificate.issued}. Use the verification link to
                   confirm this credential directly with {certificate.issuer}.
                 </p>
-
-                <a
-                  href={certificate.verifyUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="btn btn-primary btn-sm mt-auto w-full sm:w-auto"
-                >
-                  Verify Credential
-                  <Icon name="external" className="h-3.5 w-3.5" />
-                </a>
               </div>
+            </div>
+
+            {/* Pinned outside the scroll area so Verify stays reachable on short screens */}
+            <div className="flex shrink-0 border-t border-white/10 bg-white/[0.02] p-4 sm:justify-end sm:px-7">
+              <a
+                href={certificate.verifyUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="btn btn-primary btn-sm w-full sm:w-auto"
+              >
+                Verify Credential
+                <Icon name="external" className="h-3.5 w-3.5" />
+              </a>
             </div>
           </motion.div>
         </div>
