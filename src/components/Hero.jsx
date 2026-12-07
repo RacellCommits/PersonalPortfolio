@@ -10,9 +10,9 @@ import { currentFocus, heroStats, profile, socials } from "../data/portfolio";
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-20 pt-32 sm:pt-40 md:pb-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         {/* ---------------- Copy ---------------- */}
-        <div>
+        <div className="min-w-0">
           <Reveal>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2.5 pr-4 text-[11.5px] font-medium text-muted backdrop-blur">
               <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -80,7 +80,7 @@ export default function Hero() {
         </div>
 
         {/* ---------------- Profile card ---------------- */}
-        <Reveal delay={200} className="relative mx-auto w-full max-w-md lg:max-w-none">
+        <Reveal delay={200} className="relative mx-auto w-full min-w-0 max-w-md lg:max-w-none">
           {/* halo */}
           <div
             aria-hidden="true"
@@ -113,7 +113,7 @@ export default function Hero() {
             <dl className="mt-7 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
               {heroStats.map((stat) => (
                 <div key={stat.label}>
-                  <dt className="font-mono text-[9.5px] uppercase leading-tight tracking-[0.14em] text-haze">
+                  <dt className="min-h-6 font-mono text-[9.5px] uppercase leading-tight tracking-[0.14em] text-haze">
                     {stat.label}
                   </dt>
                   <dd className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink">

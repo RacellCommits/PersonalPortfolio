@@ -34,7 +34,7 @@ export default function Certificates() {
               >
                 {/* Mini certificate preview */}
                 <span
-                  className="relative block overflow-hidden rounded-2xl border border-white/10 p-4"
+                  className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 p-4"
                   style={{
                     backgroundImage: `linear-gradient(160deg, ${certificate.accent}22, rgba(255,255,255,0.02) 55%)`,
                   }}
@@ -58,10 +58,10 @@ export default function Certificates() {
                   <span className="mt-6 block font-mono text-[8px] uppercase tracking-[0.2em] text-haze">
                     Certificate of completion
                   </span>
-                  <span className="mt-1.5 line-clamp-2 font-display text-[12.5px] font-semibold leading-snug text-ink">
+                  <span className="mb-3 mt-1.5 line-clamp-2 font-display text-[12.5px] font-semibold leading-snug text-ink">
                     {certificate.title}
                   </span>
-                  <span className="mt-3 block border-t border-white/10 pt-2 font-mono text-[9px] tracking-tight text-haze">
+                  <span className="mt-auto block border-t border-white/10 pt-2 font-mono text-[9px] tracking-tight text-haze">
                     {certificate.issued}
                   </span>
 
@@ -76,14 +76,11 @@ export default function Certificates() {
                 </span>
 
                 {/* Meta */}
-                <span className="flex flex-1 flex-col px-2 pb-1 pt-3.5">
+                <span className="flex flex-col px-2 pb-1 pt-3.5">
                   <span className="block text-[10px] uppercase tracking-[0.14em] text-haze">
                     {certificate.issuer}
                   </span>
-                  <span className="mt-1 line-clamp-2 text-[12.5px] font-medium leading-snug text-ink">
-                    {certificate.title}
-                  </span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[11px] font-medium text-glow">
+                  <span className="inline-flex items-center gap-1.5 pt-3 text-[11px] font-medium text-glow">
                     View credential
                     <Icon
                       name="arrowUpRight"

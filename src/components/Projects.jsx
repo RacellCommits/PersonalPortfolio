@@ -25,7 +25,9 @@ export default function Projects() {
                 {/* Thumbnail */}
                 <div
                   className={`relative overflow-hidden ${
-                    project.featured ? "aspect-[16/9]" : "aspect-[16/10]"
+                    project.featured
+                      ? "aspect-[16/9]"
+                      : "aspect-[16/10] lg:grow"
                   }`}
                 >
                   <img
@@ -35,7 +37,7 @@ export default function Projects() {
                     decoding="async"
                     width="1392"
                     height="752"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
                   />
                   {/* Readability + hover sheen */}
                   <div
@@ -56,7 +58,7 @@ export default function Projects() {
                 </div>
 
                 {/* Body */}
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className={`flex flex-col p-5 sm:p-6 ${project.featured ? "flex-1" : ""}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3
