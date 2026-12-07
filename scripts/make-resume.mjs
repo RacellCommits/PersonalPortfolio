@@ -9,8 +9,22 @@ const PAGE_H = 841.89;
 const MARGIN = 56;
 const LINE = 15;
 
+/* The base-14 Helvetica fonts only carry the standard Latin-1 glyph set through
+   this simple encoder, so typographic punctuation is mapped down to ASCII
+   characters that actually render (a silent drop would leave odd gaps). */
+const asciiPunctuation = (text) =>
+  text
+    .replace(/·/g, "|")
+    .replace(/•/g, "-")
+    .replace(/[—–]/g, "-")
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"');
+
 const escapeText = (text) =>
-  text.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  asciiPunctuation(text)
+    .replace(/\\/g, "\\\\")
+    .replace(/\(/g, "\\(")
+    .replace(/\)/g, "\\)");
 
 let y = PAGE_H - MARGIN;
 const ops = [];
