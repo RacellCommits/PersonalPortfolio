@@ -24,6 +24,8 @@ export const profile = {
   valueProp:
     "I build fast, accessible web products and turn messy data into decisions that ship. Four years of shipping interfaces people actually enjoy using, backed by a decade of curiosity about how things work.",
   email: "racell.celerio@lspu.edu.ph",
+  phone: "+639481996309",
+  phoneDisplay: "+63 948 199 6309",
   location: "Remote · UTC+2",
   availability: "Open to new opportunities",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
@@ -45,10 +47,12 @@ export const currentFocus = "Leading the analytics platform at a Series A fintec
    -------------------------------------------------------------------------- */
 export const socials = [
   { label: "GitHub", href: "https://github.com/RacellCommits", icon: "github" },
-  // Add these back once the profiles exist — until then no icon is shown, because a link to a
-  // guessed handle is worse than no link at all. Uncomment and drop in the real URL:
-  // { label: "LinkedIn", href: "https://www.linkedin.com/in/YOUR-HANDLE", icon: "linkedin" },
-  // { label: "X / Twitter", href: "https://x.com/YOUR-HANDLE", icon: "x" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/racell-celerio-9b092a232/",
+    icon: "linkedin",
+  },
+  { label: "Facebook", href: "https://www.facebook.com/racellcelerio20", icon: "facebook" },
   { label: "Email", href: "mailto:racell.celerio@lspu.edu.ph", icon: "mail" },
 ];
 
