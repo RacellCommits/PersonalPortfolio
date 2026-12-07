@@ -147,6 +147,15 @@ export default function Contact() {
 
                 <div className="mt-7 space-y-2.5 border-t border-white/10 pt-6 text-[12.5px] text-muted">
                   <p className="flex items-center gap-2.5">
+                    <Icon name="phone" className="h-3.5 w-3.5 text-haze" />
+                    <a
+                      href={`tel:${profile.phone}`}
+                      className="font-mono text-[12.5px] text-ink transition-colors hover:text-glow"
+                    >
+                      {profile.phoneDisplay}
+                    </a>
+                  </p>
+                  <p className="flex items-center gap-2.5">
                     <Icon name="pin" className="h-3.5 w-3.5 text-haze" />
                     {profile.location}
                   </p>
