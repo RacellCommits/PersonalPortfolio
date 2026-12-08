@@ -74,9 +74,9 @@ const roles = [
   {
     title: "Technical Staff — Laguna State Polytechnic University (2024–2026)",
     lines: [
-      "Maintained campus servers and network equipment, keeping internet stable.",
-      "Supported students and staff with technical work and troubleshooting.",
-      "Shared ideas for the campus website's creation and design.",
+      "Maintained campus servers and network equipment, keeping internet connectivity stable.",
+      "Provided technical support and troubleshooting for students and staff.",
+      "Contributed ideas for the design and build of the campus website.",
     ],
   },
 ];

@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 2400 >>
+<< /Length 2421 >>
 stream
 BT /F2 24 Tf 0.05 g 1 0 0 1 56 785.89 Tm (Racell M. Celerio) Tj ET
 BT /F1 11 Tf 0.35 g 1 0 0 1 56 767.89 Tm (Full-Stack Developer & Data Analyst) Tj ET
@@ -29,9 +29,9 @@ BT /F1 9.5 Tf 0.2 g 1 0 0 1 56 668.89 Tm (as technical staff at Laguna State Pol
 BT /F2 8.5 Tf 0.45 g 1 0 0 1 56 642.89 Tm (EXPERIENCE) Tj ET
 0.8 g 56 635.89 483.28 0.5 re f 0.15 g
 BT /F2 10 Tf 0.12 g 1 0 0 1 56 622.89 Tm (Technical Staff - Laguna State Polytechnic University \(2024-2026\)) Tj ET
-BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 609.89 Tm (-  Maintained campus servers and network equipment, keeping internet stable.) Tj ET
-BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 596.89 Tm (-  Supported students and staff with technical work and troubleshooting.) Tj ET
-BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 583.89 Tm (-  Shared ideas for the campus website's creation and design.) Tj ET
+BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 609.89 Tm (-  Maintained campus servers and network equipment, keeping internet connectivity stable.) Tj ET
+BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 596.89 Tm (-  Provided technical support and troubleshooting for students and staff.) Tj ET
+BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 583.89 Tm (-  Contributed ideas for the design and build of the campus website.) Tj ET
 BT /F2 8.5 Tf 0.45 g 1 0 0 1 56 559.89 Tm (SKILLS) Tj ET
 0.8 g 56 552.89 483.28 0.5 re f 0.15 g
 BT /F1 9.5 Tf 0.28 g 1 0 0 1 56 539.89 Tm (Frontend: React, TypeScript, Next.js, Tailwind CSS, Framer Motion) Tj ET
@@ -58,5 +58,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-2854
+2875
 %%EOF
