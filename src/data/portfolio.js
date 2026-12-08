@@ -85,6 +85,7 @@ export const about = {
       year: "2024 – 2026",
       title: "Technical Staff",
       org: "Laguna State Polytechnic University",
+      text: "Maintained campus servers and network connectivity, supported students and staff with technical work, and contributed ideas for the campus website.",
     },
   ],
 };
