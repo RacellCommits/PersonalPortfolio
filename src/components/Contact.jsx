@@ -5,7 +5,12 @@ import SectionHeading from "./SectionHeading";
 import { useToast } from "./Toast";
 import { profile, socials } from "../data/portfolio";
 
-const EMPTY_FORM = { name: "", email: "", message: "" };
+const EMPTY_FORM = { name: "", email: "", message: "", honey: "" };
+
+/* FormSubmit relays the POST to this inbox, so the form works on a static host
+   with no backend of its own. The first submission emails an "Activate Form"
+   link to this address; nothing is delivered until that link is clicked once. */
+const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
 
 /** Front-end validation for the contact form. */
 function validate(values) {
@@ -29,7 +34,8 @@ export default function Contact() {
   const { toast } = useToast();
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errorMsg, setErrorMsg] = useState("");
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -59,6 +65,13 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    // Honeypot: bots fill every field they find, people never see this one.
+    if (values.honey) {
+      setStatus("sent");
+      return;
+    }
+
     const nextErrors = validate(values);
     setErrors(nextErrors);
 
@@ -69,23 +82,40 @@ export default function Contact() {
     }
 
     setStatus("sending");
+    setErrorMsg("");
 
-    /* ------------------------------------------------------------------
-       🔌 BACKEND HOOK
-       This is a front-end only demo. Replace the timeout with your endpoint:
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+          _subject: `Portfolio message from ${values.name.trim()}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
 
-       await fetch("https://formspree.io/f/YOUR_FORM_ID", {
-         method: "POST",
-         headers: { "Content-Type": "application/json", Accept: "application/json" },
-         body: JSON.stringify(values),
-       });
-       ------------------------------------------------------------------ */
-    await new Promise((resolve) => window.setTimeout(resolve, 700));
+      const result = await response.json().catch(() => ({}));
+      // A refused submission still answers 200, with success: "false".
+      if (!response.ok || String(result.success) === "false") {
+        throw new Error(result.message || "The form service rejected the message.");
+      }
 
-    setStatus("sent");
-    setValues(EMPTY_FORM);
-    toast("Message sent — I'll reply within 48 hours");
-    window.setTimeout(() => setStatus("idle"), 3200);
+      setStatus("sent");
+      setValues(EMPTY_FORM);
+      toast("Message sent — I'll reply within 48 hours");
+      window.setTimeout(() => setStatus("idle"), 3200);
+    } catch (error) {
+      setStatus("error");
+      setErrorMsg(
+        /activation/i.test(error.message)
+          ? "The form is still awaiting activation — please email me directly for now."
+          : "That didn't send. Please email me directly and I'll pick it up from there."
+      );
+    }
   };
 
   const inputClass = (field) =>
@@ -184,6 +214,20 @@ export default function Contact() {
 
               {/* Right: form */}
               <form onSubmit={handleSubmit} noValidate className="lg:col-span-3">
+                {/* Honeypot — off-screen and untabbable, so only bots fill it in */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-honey">Leave this field empty</label>
+                  <input
+                    id="contact-honey"
+                    name="honey"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={values.honey}
+                    onChange={updateField}
+                  />
+                </div>
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -272,7 +316,7 @@ export default function Contact() {
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                   <button
                     type="submit"
-                    disabled={status !== "idle"}
+                    disabled={status === "sending"}
                     className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {status === "sending" ? (
@@ -288,6 +332,11 @@ export default function Contact() {
                         <Icon name="check" className="h-4 w-4" />
                         Message sent
                       </>
+                    ) : status === "error" ? (
+                      <>
+                        Try Again
+                        <Icon name="send" className="h-4 w-4" />
+                      </>
                     ) : (
                       <>
                         Send Message
@@ -296,10 +345,17 @@ export default function Contact() {
                     )}
                   </button>
 
-                  <p aria-live="polite" className="text-[11.5px] text-haze">
+                  <p
+                    aria-live="polite"
+                    className={`text-[11.5px] ${
+                      status === "error" ? "text-rose-300" : "text-haze"
+                    }`}
+                  >
                     {status === "sent"
                       ? "Thanks — your message is on its way."
-                      : "No spam, no newsletter. Just a reply."}
+                      : status === "error"
+                        ? errorMsg
+                        : "No spam, no newsletter. Just a reply."}
                   </p>
                 </div>
               </form>
