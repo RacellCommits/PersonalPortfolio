@@ -119,7 +119,7 @@ export default function Contact() {
 
       setStatus("sent");
       setValues(EMPTY_FORM);
-      toast("Message sent — I'll reply within 48 hours");
+      toast("Message sent — thanks for writing");
       window.setTimeout(() => setStatus("idle"), 3200);
     } catch {
       setStatus("error");
@@ -139,8 +139,8 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Contact"
-          title="Let's build something worth using."
-          description="Open to full-time roles, product collaborations and interesting data problems. I reply to everything."
+          title="Get in touch."
+          description="Open to full-time roles and IT or web development work. Send a short note and I'll reply by email."
         />
 
         <Reveal>
@@ -158,8 +158,7 @@ export default function Contact() {
                   Say hello
                 </h3>
                 <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted">
-                  Tell me what you're building and where it hurts. A short note is plenty — I'll
-                  come back with questions and a plan.
+                  Tell me what you have in mind and a little context. A short note is plenty.
                 </p>
 
                 <div className="mt-6">
@@ -200,7 +199,7 @@ export default function Contact() {
                   </p>
                   <p className="flex items-center gap-2.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                    Usually replies within 48 hours
+                    Email is the fastest way to reach me
                   </p>
                 </div>
 
@@ -308,7 +307,7 @@ export default function Contact() {
                     name="message"
                     rows={5}
                     maxLength={1000}
-                    placeholder="A sentence or two about the project, the timeline, and what success looks like."
+                    placeholder="A sentence or two about the role, the project, or just to say hello."
                     value={values.message}
                     onChange={updateField}
                     aria-invalid={Boolean(errors.message)}
@@ -366,7 +365,7 @@ export default function Contact() {
                         ? "Your mail app should be opening — press Send there. Nothing happened? Use the email above."
                         : status === "error"
                           ? errorMsg
-                          : "No spam, no newsletter. Just a reply."}
+                          : "I'll only use your email to reply."}
                   </p>
                 </div>
               </form>
