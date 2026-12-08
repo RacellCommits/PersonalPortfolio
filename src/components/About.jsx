@@ -99,7 +99,9 @@ export default function About() {
                       <span className="text-[13.5px] font-semibold text-ink">{item.title}</span>
                       <span className="text-[11.5px] text-haze">{item.org}</span>
                     </div>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{item.text}</p>
+                    {item.text ? (
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{item.text}</p>
+                    ) : null}
                   </li>
                 ))}
               </ol>

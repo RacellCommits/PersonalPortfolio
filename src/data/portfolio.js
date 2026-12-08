@@ -72,33 +72,14 @@ export const about = {
     { label: "Based in", value: "Remote — UTC+8" },
     { label: "Focus", value: "Product engineering & analytics" },
     { label: "Experience", value: "2 years professional" },
-    { label: "Languages", value: "English, Hebrew" },
+    { label: "Languages", value: "English, Filipino (Tagalog)" },
   ],
-  // Vertical timeline — add or remove milestones freely
+  // Vertical timeline — newest first. `text` is optional.
   timeline: [
     {
-      year: "2026",
-      title: "Senior Product Engineer",
-      org: "Fintech · Analytics platform",
-      text: "Leading the self-serve reporting suite used by 12k+ merchants.",
-    },
-    {
-      year: "2024",
-      title: "Full-stack Developer",
-      org: "Product studio",
-      text: "Shipped eight client products end-to-end; introduced the design system.",
-    },
-    {
-      year: "2023",
-      title: "Front-end Developer",
-      org: "Digital agency",
-      text: "Built marketing sites and internal tools; fell for data visualisation.",
-    },
-    {
-      year: "2022",
-      title: "First production release",
-      org: "Self-taught → professional",
-      text: "Turned a side project into a paid contract and never looked back.",
+      year: "2024 – 2026",
+      title: "Technical Staff",
+      org: "Laguna State Polytechnic University",
     },
   ],
 };
