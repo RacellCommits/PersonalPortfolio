@@ -7,10 +7,16 @@ import { profile, socials } from "../data/portfolio";
 
 const EMPTY_FORM = { name: "", email: "", message: "", honey: "" };
 
-/* FormSubmit relays the POST to this inbox, so the form works on a static host
-   with no backend of its own. The first submission emails an "Activate Form"
-   link to this address; nothing is delivered until that link is clicked once. */
-const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
+/* Web3Forms turns the POST into an email, so the form works on a static host
+   with no backend. Its access key is a public, form-scoped key: create one free
+   at web3forms.com and paste it into profile.contactFormKey. */
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+
+/* With no key configured the form hands the message to the visitor's mail app
+   instead of claiming a delivery that never happened. */
+const mailtoHref = ({ name, email, message }) =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio message from ${name}`)}` +
+  `&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
 
 /** Front-end validation for the contact form. */
 function validate(values) {
@@ -34,7 +40,7 @@ export default function Contact() {
   const { toast } = useToast();
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | handoff | error
   const [errorMsg, setErrorMsg] = useState("");
 
   const updateField = (event) => {
@@ -81,26 +87,33 @@ export default function Contact() {
       return;
     }
 
+    // No key configured? Hand off to the visitor's mail app rather than fake it.
+    if (!profile.contactFormKey) {
+      window.location.href = mailtoHref(values);
+      setStatus("handoff");
+      window.setTimeout(() => setStatus("idle"), 6000);
+      return;
+    }
+
     setStatus("sending");
     setErrorMsg("");
 
     try {
-      const response = await fetch(CONTACT_ENDPOINT, {
+      const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          access_key: profile.contactFormKey,
+          subject: `Portfolio message from ${values.name.trim()}`,
+          from_name: "Portfolio contact form",
           name: values.name.trim(),
           email: values.email.trim(),
           message: values.message.trim(),
-          _subject: `Portfolio message from ${values.name.trim()}`,
-          _template: "table",
-          _captcha: "false",
         }),
       });
 
       const result = await response.json().catch(() => ({}));
-      // A refused submission still answers 200, with success: "false".
-      if (!response.ok || String(result.success) === "false") {
+      if (!response.ok || result.success === false) {
         throw new Error(result.message || "The form service rejected the message.");
       }
 
@@ -108,13 +121,9 @@ export default function Contact() {
       setValues(EMPTY_FORM);
       toast("Message sent — I'll reply within 48 hours");
       window.setTimeout(() => setStatus("idle"), 3200);
-    } catch (error) {
+    } catch {
       setStatus("error");
-      setErrorMsg(
-        /activation/i.test(error.message)
-          ? "The form is still awaiting activation — please email me directly for now."
-          : "That didn't send. Please email me directly and I'll pick it up from there."
-      );
+      setErrorMsg("That didn't send. Please email me directly and I'll pick it up from there.");
     }
   };
 
@@ -353,9 +362,11 @@ export default function Contact() {
                   >
                     {status === "sent"
                       ? "Thanks — your message is on its way."
-                      : status === "error"
-                        ? errorMsg
-                        : "No spam, no newsletter. Just a reply."}
+                      : status === "handoff"
+                        ? "Your mail app should be opening — press Send there. Nothing happened? Use the email above."
+                        : status === "error"
+                          ? errorMsg
+                          : "No spam, no newsletter. Just a reply."}
                   </p>
                 </div>
               </form>

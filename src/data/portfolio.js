@@ -30,6 +30,11 @@ export const profile = {
   availability: "Open to new opportunities",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
   resumeUrl: publicUrl("resume.pdf"),
+  /* Contact form delivery. Create a free form at https://web3forms.com (it only
+     asks for the email address that should receive messages), copy the access
+     key it gives you, and paste it between the quotes. While this is empty the
+     form opens the visitor's mail app with the message pre-filled instead. */
+  contactFormKey: "",
 };
 
 /* Quick numbers shown in the hero card */
