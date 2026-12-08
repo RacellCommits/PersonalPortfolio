@@ -60,10 +60,10 @@ rule();
 
 section("Profile");
 text(
-  "Product-minded engineer working across front-end architecture and analytics tooling.",
+  "Full-stack developer and data analyst with two years of hands-on experience, most recently",
   { size: 9.5, gray: 0.2 }
 );
-text("Design systems, dashboards and interfaces that stay fast on a mid-range phone.", {
+text("as technical staff at Laguna State Polytechnic University (2024-2026).", {
   size: 9.5,
   gray: 0.2,
   gap: 18,
@@ -72,19 +72,8 @@ text("Design systems, dashboards and interfaces that stay fast on a mid-range ph
 section("Experience");
 const roles = [
   {
-    title: "Senior Product Engineer — Fintech (2026–present)",
-    lines: ["Lead the self-serve reporting suite used by 12k+ merchants."],
-  },
-  {
-    title: "Full-stack Developer — Product studio (2024–2026)",
-    lines: [
-      "Shipped eight client products end-to-end; introduced the shared design system.",
-      "Cut median build time for new screens by ~50% with tokens + primitives.",
-    ],
-  },
-  {
-    title: "Front-end Developer — Digital agency (2023–2024)",
-    lines: ["Marketing sites and internal tools; first production data visualisations."],
+    title: "Technical Staff — Laguna State Polytechnic University (2024–2026)",
+    lines: [],
   },
 ];
 

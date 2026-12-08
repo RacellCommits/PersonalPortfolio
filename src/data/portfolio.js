@@ -22,7 +22,7 @@ export const profile = {
   role: "Full-Stack Developer & Data Analyst",
   // Two sentences max — this is the hero value proposition.
   valueProp:
-    "I build fast, accessible web products and turn messy data into decisions that ship. Four years of shipping interfaces people actually enjoy using, backed by a decade of curiosity about how things work.",
+    "I build fast, accessible web products and turn messy data into decisions that ship. Two years of hands-on work, most recently as technical staff at Laguna State Polytechnic University.",
   email: "racell.celerio@lspu.edu.ph",
   phone: "+639481996309",
   phoneDisplay: "+63 948 199 6309",
