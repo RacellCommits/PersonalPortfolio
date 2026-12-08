@@ -145,67 +145,7 @@ export const skills = [
 ];
 
 /* --------------------------------------------------------------------------
-   5. PROJECTS  →  bento grid
-   `image`  : put thumbnails in /public/img and reference them from the root.
-   `span`   : how many columns the card takes on the lg bento grid (6 columns).
-   `featured`: marks the large card (bigger type, image on top).
-   `live` / `repo`: real URLs, or null to hide that button (no placeholder links ship).
-   -------------------------------------------------------------------------- */
-export const projects = [
-  {
-    id: "northwind",
-    title: "Northwind Analytics",
-    tagline: "Self-serve analytics for product teams",
-    description:
-      "A warehouse-native reporting suite that turns 40M+ daily events into sub-second dashboards. Includes a query builder, saved views and role-based access behind one typed API.",
-    image: publicUrl("img/northwind.jpg"),
-    tech: ["Next.js", "TypeScript", "D3.js", "ClickHouse"],
-    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
-    repo: null, // TODO: repository URL — null hides the button
-    span: "lg:col-span-4",
-    featured: true,
-    year: "2026",
-  },
-  {
-    id: "pulse",
-    title: "Pulse",
-    tagline: "Real-time team health, without the meetings",
-    description:
-      "A live workspace where squads log focus, blockers and wins. Realtime presence plus a weekly digest keeps managers out of the way.",
-    image: publicUrl("img/pulse.jpg"),
-    tech: ["React", "Socket.IO", "Redis", "Node.js"],
-    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
-    repo: null, // TODO: repository URL — null hides the button
-    span: "lg:col-span-2",
-  },
-  {
-    id: "atlas",
-    title: "Atlas UI",
-    tagline: "A 60-component design system",
-    description:
-      "Accessible, themeable React primitives with tokens, docs and visual regression tests. Adopted by four internal products and cut new-screen build time roughly in half.",
-    image: publicUrl("img/atlas.jpg"),
-    tech: ["React", "TypeScript", "Storybook", "Vitest"],
-    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
-    repo: null, // TODO: repository URL — null hides the button
-    span: "lg:col-span-3",
-  },
-  {
-    id: "ecoroute",
-    title: "EcoRoute",
-    tagline: "Route planning for low-emission fleets",
-    description:
-      "A FastAPI service that scores delivery routes by CO₂ output and travel time, wrapped in a map-first interface dispatchers actually use.",
-    image: publicUrl("img/ecoroute.jpg"),
-    tech: ["Python", "FastAPI", "PostGIS", "Mapbox"],
-    live: null, // TODO: deployed URL, e.g. "https://northwind.app" — null hides the button
-    repo: null, // TODO: repository URL — null hides the button
-    span: "lg:col-span-3",
-  },
-];
-
-/* --------------------------------------------------------------------------
-   6. CERTIFICATES  →  card grid + accessible modal
+   5. CERTIFICATES  →  card grid + accessible modal
    Clicking a card opens a glass lightbox with the preview, issuer, date,
    credential ID and a verification link. `accent` tints the certificate.
    -------------------------------------------------------------------------- */
@@ -256,7 +196,6 @@ export const certificates = [
 export const navLinks = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "certificates", label: "Certificates" },
   { id: "contact", label: "Contact" },
 ];

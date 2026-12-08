@@ -49,8 +49,8 @@ export default function Hero() {
 
           <Reveal delay={250}>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="btn btn-primary">
-                View Work
+              <a href="#certificates" className="btn btn-primary">
+                View Certificates
                 <Icon name="arrowDown" className="h-4 w-4" />
               </a>
               <a href="#contact" className="btn btn-ghost">
