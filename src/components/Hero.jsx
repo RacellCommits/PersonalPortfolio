@@ -136,7 +136,7 @@ export default function Hero() {
               </span>
               <span className="flex items-center gap-2 text-[12px] text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                Building in public
+                {profile.now}
               </span>
             </div>
           </TiltCard>

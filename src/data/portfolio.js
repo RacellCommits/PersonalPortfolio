@@ -28,6 +28,8 @@ export const profile = {
   phoneDisplay: "+63 948 199 6309",
   location: "Remote · UTC+8",
   availability: "Open to new opportunities",
+  // Short status shown in the "Now" row of the hero profile card.
+  now: "Open to developer roles",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
   resumeUrl: publicUrl("resume.pdf"),
   /* Contact form delivery. Create a free form at https://web3forms.com (it only
@@ -62,9 +64,11 @@ export const socials = [
    -------------------------------------------------------------------------- */
 export const about = {
   intro: [
-    "I'm a product-minded engineer who sits comfortably between design and data. My work usually starts with a messy spreadsheet or a half-finished Figma file and ends with something in production that quietly saves a team hours every week.",
-    "Today I focus on front-end architecture and analytics tooling: design systems that stay consistent, dashboards that answer questions in one glance, and interfaces that stay fast on a mid-range phone.",
+    "For two years I was technical staff at Laguna State Polytechnic University. In practice that meant keeping the campus servers and network running, sitting with students and staff until their technical problems were actually solved, and contributing ideas to the design and build of the campus website.",
+    "Outside of that job I worked through four certifications — Meta's front-end developer course, Google data analytics, Microsoft Power BI and AWS Solutions Architect — and this site is where I put them to use: built with React by hand rather than a page builder, because writing it was the point.",
   ],
+  // Small tags under the intro paragraph
+  tags: ["Campus IT support", "Servers & networking", "Front-end builds", "Data analytics"],
   // Pulled out as a pull-quote in the philosophy card
   philosophy: "Good software feels inevitable. If someone has to think about the interface, the interface has failed.",
   principles: [
@@ -75,7 +79,7 @@ export const about = {
   // Small key/value list in the facts card
   facts: [
     { label: "Based in", value: "Remote — UTC+8" },
-    { label: "Focus", value: "Product engineering & analytics" },
+    { label: "Focus", value: "IT support & web development" },
     { label: "Experience", value: "2 years professional" },
     { label: "Languages", value: "English, Filipino (Tagalog)" },
   ],

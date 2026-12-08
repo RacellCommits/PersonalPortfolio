@@ -10,8 +10,8 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="About"
-          title="Product-minded engineering with a data habit."
-          description="A short version of the story: how I work, what I care about, and the milestones that got me here."
+          title="Keeping a campus running, and building alongside it."
+          description="Two years of hands-on technical work, the certificates I picked up on the way, and what I'm working toward next."
         />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5">
@@ -34,7 +34,7 @@ export default function About() {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-2">
-                {["Product engineering", "Design systems", "Analytics", "Open source"].map((tag) => (
+                {about.tags.map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted"
