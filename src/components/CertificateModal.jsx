@@ -117,7 +117,7 @@ export default function CertificateModal({ certificate, onClose }) {
             <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:px-7 sm:pb-7">
               {/* Full certificate preview (rendered in DOM — swap for an <img> if you upload a scan) */}
               <div
-                className="relative overflow-hidden rounded-2xl border border-white/12 p-5"
+                className="relative self-start overflow-hidden rounded-2xl border border-white/12 p-5"
                 style={{
                   backgroundImage: `linear-gradient(155deg, ${certificate.accent}26, rgba(255,255,255,0.03) 55%), radial-gradient(120% 100% at 100% 100%, ${certificate.accent}18, transparent 60%)`,
                 }}
@@ -149,14 +149,6 @@ export default function CertificateModal({ certificate, onClose }) {
                     </p>
                     <p className="mt-1 font-mono text-[10px] text-ink">{certificate.date}</p>
                   </div>
-                  {certificate.issuer ? (
-                    <div className="text-right">
-                      <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-haze">
-                        Issued by
-                      </p>
-                      <p className="mt-1 font-mono text-[10px] text-ink">{certificate.issuer}</p>
-                    </div>
-                  ) : null}
                 </div>
               </div>
 
@@ -186,20 +178,28 @@ export default function CertificateModal({ certificate, onClose }) {
                     </dt>
                     <dd className="mt-1 text-[13px] text-ink">{certificate.kind}</dd>
                   </div>
-                  {certificate.hours ? (
-                    <div>
-                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
-                        Duration
-                      </dt>
-                      <dd className="mt-1 text-[13px] text-ink">{certificate.hours}</dd>
-                    </div>
-                  ) : null}
-                  {certificate.format ? (
-                    <div>
-                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
-                        Held
-                      </dt>
-                      <dd className="mt-1 text-[13px] text-ink">{certificate.format}</dd>
+                  {certificate.hours || certificate.format ? (
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-3.5">
+                      {certificate.hours ? (
+                        <div>
+                          <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                            Duration
+                          </dt>
+                          <dd className="mt-1 text-[13px] leading-snug text-ink">
+                            {certificate.hours}
+                          </dd>
+                        </div>
+                      ) : null}
+                      {certificate.format ? (
+                        <div>
+                          <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                            Held
+                          </dt>
+                          <dd className="mt-1 text-[13px] leading-snug text-ink">
+                            {certificate.format}
+                          </dd>
+                        </div>
+                      ) : null}
                     </div>
                   ) : null}
                   {certificate.reference ? (
