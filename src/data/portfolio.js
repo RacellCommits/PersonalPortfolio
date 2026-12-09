@@ -158,7 +158,6 @@ export const skillCategories = [
   { id: "support", label: "IT Support", accent: "#93c5fd" },
   { id: "media", label: "Media", accent: "#f9a8d4" },
   { id: "frontend", label: "Frontend", accent: "#a5b4fc" },
-  { id: "backend", label: "Backend", accent: "#67e8f9" },
   { id: "data", label: "Data", accent: "#6ee7b7" },
   { id: "tools", label: "Tools", accent: "#fcd34d" },
 ];
@@ -178,22 +177,14 @@ export const skills = [
   { name: "Motion graphics", category: "media", abbr: "Mg", level: 78 },
   // Frontend
   { name: "React", category: "frontend", abbr: "Re", level: 94 },
-  { name: "TypeScript", category: "frontend", abbr: "TS", level: 91 },
-  { name: "Next.js", category: "frontend", abbr: "Nx", level: 88 },
-  { name: "Tailwind CSS", category: "frontend", abbr: "Tw", level: 93 },
-  { name: "Framer Motion", category: "frontend", abbr: "Fm", level: 84 },
-  // Backend
-  { name: "Node.js", category: "backend", abbr: "Nd", level: 89 },
-  { name: "Python", category: "backend", abbr: "Py", level: 86 },
-  { name: "PostgreSQL", category: "backend", abbr: "Pg", level: 84 },
-  { name: "GraphQL", category: "backend", abbr: "Gq", level: 78 },
-  { name: "FastAPI", category: "backend", abbr: "Fa", level: 82 },
+  { name: "JavaScript", category: "frontend", abbr: "JS", level: 90 },
+  { name: "HTML", category: "frontend", abbr: "Ht", level: 92 },
+  { name: "CSS", category: "frontend", abbr: "Cs", level: 90 },
   // Data
   { name: "SQL", category: "data", abbr: "SQL", level: 92 },
   { name: "Excel", category: "data", abbr: "XL", level: 88 },
   // Tools
   { name: "Git & GitHub", category: "tools", abbr: "Git", level: 92 },
-  { name: "Figma", category: "tools", abbr: "Fg", level: 85 },
 ];
 
 /* --------------------------------------------------------------------------
