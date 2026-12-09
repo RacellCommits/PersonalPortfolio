@@ -32,7 +32,7 @@ export default function Portrait({
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className={`h-full w-full object-cover ${imgClassName}`}
+          className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`}
         />
       ) : (
         <span aria-hidden={alt ? undefined : true}>{initials}</span>
