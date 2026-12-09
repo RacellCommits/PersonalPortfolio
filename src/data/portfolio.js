@@ -160,7 +160,7 @@ export const skillCategories = [
   { id: "frontend", label: "Frontend", accent: "#a5b4fc" },
   { id: "backend", label: "Backend", accent: "#67e8f9" },
   { id: "data", label: "Data", accent: "#6ee7b7" },
-  { id: "tools", label: "Tools & Cloud", accent: "#fcd34d" },
+  { id: "tools", label: "Tools", accent: "#fcd34d" },
 ];
 
 export const skills = [
@@ -195,11 +195,8 @@ export const skills = [
   { name: "Power BI", category: "data", abbr: "BI", level: 80 },
   { name: "dbt", category: "data", abbr: "dbt", level: 74 },
   { name: "Data Viz", category: "data", abbr: "Dv", level: 87 },
-  // Tools & Cloud
+  // Tools
   { name: "Git & GitHub", category: "tools", abbr: "Git", level: 92 },
-  { name: "Docker", category: "tools", abbr: "Dk", level: 80 },
-  { name: "AWS", category: "tools", abbr: "AWS", level: 77 },
-  { name: "Vercel", category: "tools", abbr: "Vc", level: 88 },
   { name: "Figma", category: "tools", abbr: "Fg", level: 85 },
 ];
 
