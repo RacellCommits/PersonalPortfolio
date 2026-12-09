@@ -94,7 +94,7 @@ export default function CertificateModal({ certificate, onClose }) {
           >
             <div className="flex shrink-0 items-start justify-between gap-4 p-5 pb-4 sm:p-7 sm:pb-4">
               <div>
-                <p className="eyebrow">Credential</p>
+                <p className="eyebrow">{certificate.kind}</p>
                 <h3
                   id="certificate-modal-title"
                   className="mt-2 font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-xl"
@@ -127,111 +127,87 @@ export default function CertificateModal({ certificate, onClose }) {
                     className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/10 font-display text-sm font-bold"
                     style={{ color: certificate.accent }}
                   >
-                    {certificate.issuer
-                      .split(" ")
-                      .slice(0, 2)
-                      .map((word) => word[0])
-                      .join("")}
+                    {certificate.monogram}
                   </span>
-                  <Icon
-                    name="verified"
-                    className="h-5 w-5"
-                    style={{ color: certificate.accent }}
-                  />
+                  <Icon name="check" className="h-5 w-5" style={{ color: certificate.accent }} />
                 </div>
 
                 <p className="mt-7 font-mono text-[9px] uppercase tracking-[0.2em] text-haze">
-                  This certifies that
+                  On record for
                 </p>
                 <p className="mt-1.5 font-display text-xl font-semibold tracking-tight text-ink">
                   {profile.name}
                 </p>
-                <p className="mt-2 text-[11.5px] text-muted">has successfully completed</p>
-                <p className="mt-1 font-display text-[14px] font-medium leading-snug text-ink">
+                <p className="mt-3 font-display text-[14px] font-medium leading-snug text-ink">
                   {certificate.title}
                 </p>
 
                 <div className="mt-7 flex items-end justify-between gap-3 border-t border-white/10 pt-3.5">
                   <div>
                     <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-haze">
-                      Issued
+                      Date
                     </p>
-                    <p className="mt-1 font-mono text-[10px] text-ink">{certificate.issued}</p>
+                    <p className="mt-1 font-mono text-[10px] text-ink">{certificate.date}</p>
                   </div>
-                  <div className="text-right">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-haze">
-                      Credential ID
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] text-ink">
-                      {certificate.credentialId}
-                    </p>
-                  </div>
+                  {certificate.issuer ? (
+                    <div className="text-right">
+                      <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-haze">
+                        Issued by
+                      </p>
+                      <p className="mt-1 font-mono text-[10px] text-ink">{certificate.issuer}</p>
+                    </div>
+                  ) : null}
                 </div>
               </div>
 
               {/* Details */}
               <div className="flex flex-col">
                 <dl className="space-y-3.5">
+                  {certificate.issuer ? (
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                        Issued by
+                      </dt>
+                      <dd className="mt-1 text-[13px] text-ink">{certificate.issuer}</dd>
+                    </div>
+                  ) : null}
                   <div>
                     <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
-                      Issuing organisation
-                    </dt>
-                    <dd className="mt-1 text-[13px] text-ink">{certificate.issuer}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
-                      Issue date
+                      Date
                     </dt>
                     <dd className="mt-1 flex items-center gap-2 text-[13px] text-ink">
                       <Icon name="calendar" className="h-3.5 w-3.5 text-haze" />
-                      {certificate.issued}
+                      {certificate.date}
                     </dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
-                      Credential ID
+                      Type
                     </dt>
-                    <dd className="mt-1 break-all font-mono text-[12px] text-ink">
-                      {certificate.credentialId}
-                    </dd>
+                    <dd className="mt-1 text-[13px] text-ink">{certificate.kind}</dd>
                   </div>
                 </dl>
 
-                <div className="mt-5">
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
-                    Skills validated
-                  </p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {certificate.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
                 <p id="certificate-modal-desc" className="mt-5 text-[12px] leading-relaxed text-muted">
-                  Issued to {profile.name} on {certificate.issued}. Use the verification link to
-                  confirm this credential directly with {certificate.issuer}.
+                  {certificate.note}
                 </p>
               </div>
             </div>
 
-            {/* Pinned outside the scroll area so Verify stays reachable on short screens */}
-            <div className="flex shrink-0 border-t border-white/10 bg-white/[0.02] p-4 sm:justify-end sm:px-7">
-              <a
-                href={certificate.verifyUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="btn btn-primary btn-sm w-full sm:w-auto"
-              >
-                Verify Credential
-                <Icon name="external" className="h-3.5 w-3.5" />
-              </a>
-            </div>
+            {/* Only shown when the CV actually gives a place to verify it. */}
+            {certificate.verifyUrl ? (
+              <div className="flex shrink-0 border-t border-white/10 bg-white/[0.02] p-4 sm:justify-end sm:px-7">
+                <a
+                  href={certificate.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn btn-primary btn-sm w-full sm:w-auto"
+                >
+                  Verify Credential
+                  <Icon name="external" className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ) : null}
           </motion.div>
         </div>
       ) : null}

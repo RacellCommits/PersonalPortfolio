@@ -11,7 +11,7 @@ export default function About() {
         <SectionHeading
           eyebrow="About"
           title="Keeping a campus running, and building alongside it."
-          description="Two years of hands-on technical work, the certificates I picked up on the way, and what I'm working toward next."
+          description="A BS in Information Technology from Laguna State Polytechnic University, two years of campus IT work, and the jobs and courses around it."
         />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5">
@@ -74,11 +74,48 @@ export default function About() {
             </article>
           </Reveal>
 
-          {/* Timeline */}
+          {/* Experience */}
+          <Reveal delay={120} className="md:col-span-6">
+            <article className="glass glass-hover h-full rounded-3xl p-6 sm:p-8">
+              <h3 className="font-display text-base font-semibold tracking-tight text-ink">
+                Experience
+              </h3>
+
+              <div className="mt-6 grid gap-6 sm:grid-cols-3">
+                {about.experience.map((role) => (
+                  <div key={role.title}>
+                    {role.year ? (
+                      <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-glow/90">
+                        {role.year}
+                      </p>
+                    ) : null}
+                    <p className="mt-1.5 text-[13.5px] font-semibold text-ink">{role.title}</p>
+                    <p className="text-[11.5px] leading-snug text-haze">{role.org}</p>
+                    <ul className="mt-3 space-y-2">
+                      {role.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex gap-2 text-[12.5px] leading-relaxed text-muted"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-glow/60"
+                          />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </Reveal>
+
+          {/* Education */}
           <Reveal delay={140} className="md:col-span-4">
             <article className="glass glass-hover h-full rounded-3xl p-6 sm:p-8">
               <h3 className="font-display text-base font-semibold tracking-tight text-ink">
-                Milestones
+                Education
               </h3>
 
               <ol className="relative mt-6 space-y-5 border-l border-white/10 pl-5">

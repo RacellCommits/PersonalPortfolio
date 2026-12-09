@@ -1,13 +1,16 @@
 /**
- * One-off generator for the placeholder resume at public/resume.pdf.
- * Run with: node scripts/make-resume.mjs  (then delete or keep for reruns)
+ * One-off generator for the resume at public/resume.pdf.
+ * Run with: node scripts/make-resume.mjs   (then: npm run build)
+ *
+ * Content mirrors src/data/portfolio.js, which was filled in from the CV
+ * supplied in December 2026. Keep the two in step when either changes.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
 const MARGIN = 56;
-const LINE = 15;
+const LINE = 13;
 
 /* The base-14 Helvetica fonts only carry the standard Latin-1 glyph set through
    this simple encoder, so typographic punctuation is mapped down to ASCII
@@ -29,7 +32,7 @@ const escapeText = (text) =>
 let y = PAGE_H - MARGIN;
 const ops = [];
 
-const text = (str, { size = 10, bold = false, gray = 0.15, gap = LINE } = {}) => {
+const text = (str, { size = 9.5, bold = false, gray = 0.15, gap = LINE } = {}) => {
   ops.push(
     `BT /${bold ? "F2" : "F1"} ${size} Tf ${gray} g 1 0 0 1 ${MARGIN} ${y} Tm (${escapeText(str)}) Tj ET`
   );
@@ -42,74 +45,127 @@ const rule = () => {
 };
 
 const section = (title) => {
-  y -= 8;
-  text(title.toUpperCase(), { size: 8.5, bold: true, gray: 0.45, gap: 12 });
+  y -= 7;
+  text(title.toUpperCase(), { size: 8.5, bold: true, gray: 0.45, gap: 11 });
   ops.push(`0.8 g ${MARGIN} ${y + 5} ${PAGE_W - MARGIN * 2} 0.5 re f 0.15 g`);
-  y -= 8;
+  y -= 7;
 };
 
-text("Racell M. Celerio", { size: 24, bold: true, gray: 0.05, gap: 18 });
-text("Full-Stack Developer & Data Analyst", { size: 11, gray: 0.35, gap: 14 });
-text("racell.celerio@lspu.edu.ph  ·  +63 948 199 6309  ·  Remote (UTC+8)", {
+text("Racell M. Celerio", { size: 24, bold: true, gray: 0.05, gap: 17 });
+text("Full-Stack Developer & Data Analyst", { size: 11, gray: 0.35, gap: 13 });
+text("racellcelerio2014@gmail.com  ·  +63 948 199 6309  ·  San Pablo City, Laguna (UTC+8)", {
   size: 9,
   gray: 0.4,
-  gap: 12,
+  gap: 11,
 });
-text("github.com/RacellCommits", { size: 9, gray: 0.4, gap: 20 });
+text("github.com/RacellCommits", { size: 9, gray: 0.4, gap: 18 });
 rule();
 
 section("Profile");
 text(
-  "Full-stack developer and data analyst with two years of hands-on experience, most recently",
-  { size: 9.5, gray: 0.2 }
+  "BS in Information Technology (Laguna State Polytechnic University, 2022), major in web and",
+  { size: 9.2, gray: 0.2 }
 );
-text("as technical staff at Laguna State Polytechnic University (2024-2026).", {
-  size: 9.5,
+text("mobile application development. Two years as technical staff at the same university.", {
+  size: 9.2,
   gray: 0.2,
-  gap: 18,
+  gap: 16,
 });
 
-section("Experience");
 const roles = [
   {
-    title: "Technical Staff — Laguna State Polytechnic University (2024–2026)",
+    title: "Technical Staff — Laguna State Polytechnic University (2024-2026)",
     lines: [
       "Maintained campus servers and network equipment, keeping internet connectivity stable.",
       "Provided technical support and troubleshooting for students and staff.",
       "Contributed ideas for the design and build of the campus website.",
     ],
   },
+  {
+    title: "Marketing Encoder — QB7 Construction, Main Branch",
+    lines: [
+      "Installed hardware and software, and kept the office machines running.",
+      "Edited photos and videos for company materials.",
+      "Encoded marketing records and kept the documentation up to date.",
+    ],
+  },
+  {
+    title: "Photo & Video Editor — On-the-Job Training, LSPU San Pablo City Campus",
+    lines: [
+      "Edited photos and videos for campus use.",
+      "Assisted with hardware and software installation and wrote the documentation.",
+    ],
+  },
 ];
 
+section("Experience");
 for (const role of roles) {
-  text(role.title, { size: 10, bold: true, gray: 0.12, gap: 13 });
-  for (const line of role.lines) text(`•  ${line}`, { size: 9.5, gray: 0.28, gap: 13 });
-  y -= 3;
+  text(role.title, { size: 9.6, bold: true, gray: 0.12, gap: 11 });
+  for (const line of role.lines) text(`-  ${line}`, { size: 9.2, gray: 0.28, gap: 11 });
+  y -= 2;
 }
 
-section("Skills");
-text("Frontend: React, TypeScript, Next.js, Tailwind CSS, Framer Motion", { size: 9.5, gray: 0.28 });
-text("Backend: Node.js, Python, FastAPI, PostgreSQL, GraphQL", { size: 9.5, gray: 0.28 });
-text("Data: SQL, Pandas, Power BI, dbt, data visualisation", { size: 9.5, gray: 0.28 });
-text("Tools: Git, Docker, AWS, Vercel, Figma", { size: 9.5, gray: 0.28, gap: 18 });
+section("Education");
+text("BS Information Technology — Laguna State Polytechnic University (2018-2022)", {
+  size: 9.2,
+  gray: 0.28,
+});
+text("   Major in web and mobile application development. San Pablo City Campus.", {
+  size: 9.2,
+  gray: 0.35,
+  gap: 11,
+});
+text("Senior High School — AMA Computer Learning Center (2016-2018)", {
+  size: 9.2,
+  gray: 0.28,
+});
+text("High School — Del Remedio National High School (2012-2016)", {
+  size: 9.2,
+  gray: 0.28,
+  gap: 16,
+});
 
-section("Certifications");
-text("AWS Certified Solutions Architect – Associate — Amazon Web Services, 2025", {
-  size: 9.5,
+section("Skills");
+text("IT support: hardware maintenance, software installation, documentation", {
+  size: 9.2,
   gray: 0.28,
 });
-text("Microsoft Certified: Power BI Data Analyst Associate — Microsoft, 2025", {
-  size: 9.5,
+text("Media: video editing, photo editing (Adobe After Effects)", { size: 9.2, gray: 0.28 });
+text("Web and data: React, JavaScript, HTML, CSS, SQL, Excel | English, Filipino", {
+  size: 9.2,
+  gray: 0.28,
+  gap: 16,
+});
+
+section("Certificates & Seminars");
+text("Data Science and Analytics: Core Concepts and Practices — June 2024", {
+  size: 9.2,
   gray: 0.28,
 });
-text("Google Data Analytics Professional Certificate — Google, 2024", {
-  size: 9.5,
+text("Ensuring Data Privacy in Cloud Computing — February 2024", { size: 9.2, gray: 0.28 });
+text("Cyber Hygiene and Digital Citizenship — February 2024", { size: 9.2, gray: 0.28 });
+text("Civil Service Examination, Professional level — Civil Service Commission, March 2023", {
+  size: 9.2,
   gray: 0.28,
 });
-text("Meta Front-End Developer Professional Certificate — Meta, 2024", {
-  size: 9.5,
+text("Basic Motion Graphics using Adobe After Effects — May 2022", { size: 9.2, gray: 0.28 });
+text("Basic Microsoft Excel Application — April 2022", { size: 9.2, gray: 0.28 });
+text("Y4iT information technology congress — 2017 and 2019", {
+  size: 9.2,
+  gray: 0.28,
+  gap: 16,
+});
+
+section("Reference");
+text("Roi Christopher Alamban — Researcher, University of the Philippines Los Banos", {
+  size: 9.2,
   gray: 0.28,
 });
+text("Contact details on request.", { size: 9.2, gray: 0.35 });
+
+/* The generator has no pagination: anything below the bottom margin is simply
+   lost off the page, so print what is left for the next edit. */
+console.log(`Space left below the last line: ${(y - MARGIN).toFixed(0)}pt`);
 
 const stream = ops.join("\n");
 const objects = [

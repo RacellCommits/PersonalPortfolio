@@ -19,7 +19,7 @@ export default function Certificates() {
         <SectionHeading
           eyebrow="Certificates"
           title="Credentials & certifications."
-          description="Verified, current and relevant. Select any card to see the full credential and verify it at the source."
+          description="Courses, seminars and the civil service exam on record. Select any card for the details."
         />
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
@@ -44,25 +44,21 @@ export default function Certificates() {
                       className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-white/10 font-display text-[11px] font-bold"
                       style={{ color: certificate.accent }}
                     >
-                      {certificate.issuer
-                        .split(" ")
-                        .slice(0, 2)
-                        .map((word) => word[0])
-                        .join("")}
+                      {certificate.monogram}
                     </span>
                     <span style={{ color: certificate.accent }}>
-                      <Icon name="verified" className="h-4 w-4 opacity-70" />
+                      <Icon name="check" className="h-4 w-4 opacity-70" />
                     </span>
                   </span>
 
                   <span className="mt-6 block font-mono text-[8px] uppercase tracking-[0.2em] text-haze">
-                    Certificate of completion
+                    {certificate.kind}
                   </span>
                   <span className="mb-3 mt-1.5 line-clamp-2 font-display text-[12.5px] font-semibold leading-snug text-ink">
                     {certificate.title}
                   </span>
                   <span className="mt-auto block border-t border-white/10 pt-2 font-mono text-[9px] tracking-tight text-haze">
-                    {certificate.issued}
+                    {certificate.date}
                   </span>
 
                   {/* hover sheen */}
@@ -78,10 +74,10 @@ export default function Certificates() {
                 {/* Meta */}
                 <span className="flex flex-col px-2 pb-1 pt-3.5">
                   <span className="block text-[10px] uppercase tracking-[0.14em] text-haze">
-                    {certificate.issuer}
+                    {certificate.issuer || certificate.kind}
                   </span>
                   <span className="inline-flex items-center gap-1.5 pt-3 text-[11px] font-medium text-glow">
-                    View credential
+                    View details
                     <Icon
                       name="arrowUpRight"
                       className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
