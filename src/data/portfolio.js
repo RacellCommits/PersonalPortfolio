@@ -241,6 +241,7 @@ export const certificates = [
     kind: "Seminar",
     date: "February 2024",
     monogram: "CH",
+    image: publicUrl("img/certificates/cyber-hygiene.png"),
     accent: "#a5b4fc",
     note: "Seminar on the safe and responsible use of the internet and online accounts.",
   },
