@@ -2,8 +2,6 @@ import Icon from "./Icons";
 import { profile, socials } from "../data/portfolio";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="relative mt-6 border-t border-white/[0.08] py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
@@ -18,7 +16,7 @@ export default function Footer() {
             {profile.name}
           </a>
           <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-haze">
-            © {year} — Designed &amp; built from scratch
+            © 2024 — Designed &amp; built from scratch
           </p>
         </div>
 
