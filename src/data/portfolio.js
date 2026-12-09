@@ -26,14 +26,14 @@ export const profile = {
   role: "Technical Works and Network Administrator",
   // Two sentences max — this is the hero value proposition.
   valueProp:
-    "I build fast, accessible web products and turn messy data into decisions that ship. Two years of hands-on work, most recently as technical staff at Laguna State Polytechnic University.",
+    "I keep computers, servers and campus networks running, and I stay with students and staff until their technical problem is solved. Two years as technical staff at Laguna State Polytechnic University.",
   email: "racellcelerio2014@gmail.com",
   phone: "+639481996309",
   phoneDisplay: "+63 948 199 6309",
   location: "San Pablo City, Laguna · UTC+8",
   availability: "Open to new opportunities",
   // Short status shown in the "Now" row of the hero profile card.
-  now: "Open to developer roles",
+  now: "Open to IT support and network roles",
   // Drop your PDF in /public and point here (a sample resume.pdf ships with the project).
   resumeUrl: publicUrl("resume.pdf"),
   /* Contact form delivery. Create a free form at https://web3forms.com (it only
