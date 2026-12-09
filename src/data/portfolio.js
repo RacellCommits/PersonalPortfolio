@@ -191,10 +191,6 @@ export const skills = [
   // Data
   { name: "SQL", category: "data", abbr: "SQL", level: 92 },
   { name: "Excel", category: "data", abbr: "XL", level: 88 },
-  { name: "Pandas", category: "data", abbr: "Pd", level: 85 },
-  { name: "Power BI", category: "data", abbr: "BI", level: 80 },
-  { name: "dbt", category: "data", abbr: "dbt", level: 74 },
-  { name: "Data Viz", category: "data", abbr: "Dv", level: 87 },
   // Tools
   { name: "Git & GitHub", category: "tools", abbr: "Git", level: 92 },
   { name: "Figma", category: "tools", abbr: "Fg", level: 85 },
