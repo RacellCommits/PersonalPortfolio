@@ -95,7 +95,7 @@ export default function CertificateModal({ certificate, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="glass relative flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl shadow-2xl"
+            className="glass relative flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl shadow-2xl lg:max-w-6xl"
           >
             <div className="flex shrink-0 items-start justify-between gap-4 p-5 pb-4 sm:p-7 sm:pb-4">
               <div>
@@ -130,7 +130,10 @@ export default function CertificateModal({ certificate, onClose }) {
               </button>
             </div>
 
-            <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:items-start sm:px-7 sm:pb-7">
+            {/* On a laptop the scan gets the wider column, so the print is
+                readable without opening the file. The phone layout stays one
+                column. */}
+            <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:items-start sm:px-7 sm:pb-7 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
               {/* Real scan of the certificate, when the file exists. */}
               {certificate.image && scanOk ? (
                 <a
@@ -144,7 +147,7 @@ export default function CertificateModal({ certificate, onClose }) {
                     src={certificate.image}
                     alt={`Scanned certificate: ${certificate.title}`}
                     onError={() => setScanOk(false)}
-                    className="block h-auto max-h-[120px] w-full object-contain sm:max-h-[52vh]"
+                    className="block h-auto max-h-[120px] w-full object-contain sm:max-h-[52vh] lg:max-h-[68vh]"
                   />
                   <span className="flex items-center justify-center gap-1.5 bg-night/85 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-haze transition-colors group-hover:text-ink">
                     Open full size
