@@ -52,7 +52,7 @@ const section = (title) => {
 };
 
 text("Racell M. Celerio", { size: 24, bold: true, gray: 0.05, gap: 17 });
-text("Full-Stack Developer & Data Analyst", { size: 11, gray: 0.35, gap: 13 });
+text("Technical Works and Network Administrator", { size: 11, gray: 0.35, gap: 13 });
 text("racellcelerio2014@gmail.com  ·  +63 948 199 6309  ·  San Pablo City, Laguna (UTC+8)", {
   size: 9,
   gray: 0.4,

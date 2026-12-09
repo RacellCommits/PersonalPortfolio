@@ -23,7 +23,7 @@ export const profile = {
   firstName: "Racell M.",
   lastName: "Celerio",
   initials: "RC",
-  role: "Full-Stack Developer & Data Analyst",
+  role: "Technical Works and Network Administrator",
   // Two sentences max — this is the hero value proposition.
   valueProp:
     "I build fast, accessible web products and turn messy data into decisions that ship. Two years of hands-on work, most recently as technical staff at Laguna State Polytechnic University.",
