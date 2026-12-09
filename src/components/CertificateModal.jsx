@@ -186,6 +186,42 @@ export default function CertificateModal({ certificate, onClose }) {
                     </dt>
                     <dd className="mt-1 text-[13px] text-ink">{certificate.kind}</dd>
                   </div>
+                  {certificate.hours ? (
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                        Duration
+                      </dt>
+                      <dd className="mt-1 text-[13px] text-ink">{certificate.hours}</dd>
+                    </div>
+                  ) : null}
+                  {certificate.format ? (
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                        Held
+                      </dt>
+                      <dd className="mt-1 text-[13px] text-ink">{certificate.format}</dd>
+                    </div>
+                  ) : null}
+                  {certificate.reference ? (
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                        Certificate no.
+                      </dt>
+                      <dd className="mt-1 break-all font-mono text-[12px] text-ink">
+                        {certificate.reference}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {certificate.signatory ? (
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">
+                        Signed by
+                      </dt>
+                      <dd className="mt-1 text-[13px] leading-snug text-ink">
+                        {certificate.signatory}
+                      </dd>
+                    </div>
+                  ) : null}
                 </dl>
 
                 <p id="certificate-modal-desc" className="mt-5 text-[12px] leading-relaxed text-muted">

@@ -200,28 +200,38 @@ export const skills = [
 /* --------------------------------------------------------------------------
    5. CERTIFICATES  →  card grid + accessible modal
    Clicking a card opens a glass lightbox with the date, the type of
-   credential and a one-line note. `issuer` and `verifyUrl` are optional and
-   only render when the CV gives them, so nothing claims a verification link
-   that does not exist. `accent` tints the card.
+   credential and a one-line note. `issuer`, `hours`, `reference`, `format`,
+   `signatory` and `verifyUrl` are optional and only render when a document
+   gives them, so nothing claims a detail that does not exist. `accent` tints
+   the card.
    -------------------------------------------------------------------------- */
 export const certificates = [
   {
     id: "data-science",
     title: "Data Science and Analytics: Core Concepts and Practices",
-    kind: "Seminar",
-    date: "June 2024",
+    kind: "Training",
+    issuer: "DICT Region IV-A (CALABARZON)",
+    date: "5 June 2024",
+    hours: "3 training hours",
+    reference: "TECH4ED_R4ALAG_DL-17-169",
+    format: "Online, via Zoom",
     monogram: "DS",
     accent: "#6ee7b7",
-    note: "Seminar on the core ideas and the everyday practice of data science and analytics.",
+    note: "Three-hour training on the core concepts of data science and analytics and how they are practised, run by the DICT Tech4ED project for Region IV-A (CALABARZON).",
+    signatory: "Felix S. Tabanao, Jr. — Regional Director, Region IV-A",
   },
   {
     id: "data-privacy-cloud",
-    title: "Ensuring Data Privacy in Cloud Computing",
-    kind: "Seminar",
-    date: "February 2024",
+    title: "Ensuring Data Privacy in Cloud Computing: Powering Tomorrow's Possibilities",
+    kind: "Webinar",
+    issuer: "DICT Region II",
+    date: "4 February 2024",
+    hours: "2-hour webinar",
+    format: "Online, via Zoom",
     monogram: "DP",
     accent: "#67e8f9",
-    note: "Seminar on keeping data private when it is stored and processed in the cloud.",
+    note: "Two-hour webinar on keeping data private when it is stored and processed in the cloud.",
+    signatory: "Engr. Pinky T. Jimenez, PECE, Ph.D. — Regional Director, DICT Region II",
   },
   {
     id: "cyber-hygiene",
@@ -245,20 +255,28 @@ export const certificates = [
   {
     id: "after-effects",
     title: "Basic Motion Graphics using Adobe After Effects",
-    kind: "Training",
-    date: "May 2022",
+    kind: "Webinar",
+    issuer: "DICT Region IX & Basulta",
+    date: "11 May 2022",
+    hours: "3 hours",
+    reference: "R9BST-2022-W018-1086",
+    format: "Zoom and Facebook Live",
     monogram: "AE",
     accent: "#f9a8d4",
-    note: "Training on basic motion graphics in Adobe After Effects.",
+    note: "Three-hour webinar on basic motion graphics in Adobe After Effects, run by the DICT Region IX and Basulta training division.",
   },
   {
     id: "excel",
     title: "Basic Microsoft Excel Application",
     kind: "Training",
-    date: "April 2022",
+    issuer: "DICT Region III · Tech4ED",
+    date: "20 April 2022",
+    hours: "3 training hours",
+    reference: "TECH4EDLC2-DL-2022-0420-6209",
     monogram: "XL",
     accent: "#facc15",
-    note: "Training on the basics of Microsoft Excel.",
+    note: "Second day of the three-day Digital Literacy Training of the DICT Region III Tech4ED project, worth three training hours.",
+    signatory: "Engr. Reynaldo T. Sy — Director, DICT Region III",
   },
   {
     id: "y4it",
