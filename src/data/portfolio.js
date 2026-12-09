@@ -223,6 +223,8 @@ export const certificates = [
   {
     id: "data-privacy-cloud",
     title: "Ensuring Data Privacy in Cloud Computing: Powering Tomorrow's Possibilities",
+    // Shorter head for the card grid, where the full title would be cut short.
+    cardTitle: "Ensuring Data Privacy in Cloud Computing",
     kind: "Webinar",
     issuer: "DICT Region II",
     date: "4 February 2024",

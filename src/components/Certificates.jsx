@@ -55,7 +55,7 @@ export default function Certificates() {
                     {certificate.kind}
                   </span>
                   <span className="mb-3 mt-1.5 line-clamp-2 font-display text-[12.5px] font-semibold leading-snug text-ink">
-                    {certificate.title}
+                    {certificate.cardTitle || certificate.title}
                   </span>
                   <span className="mt-auto block border-t border-white/10 pt-2 font-mono text-[9px] tracking-tight text-haze">
                     {certificate.date}
