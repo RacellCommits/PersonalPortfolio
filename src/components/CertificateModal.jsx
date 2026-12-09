@@ -94,7 +94,18 @@ export default function CertificateModal({ certificate, onClose }) {
           >
             <div className="flex shrink-0 items-start justify-between gap-4 p-5 pb-4 sm:p-7 sm:pb-4">
               <div>
-                <p className="eyebrow">{certificate.kind}</p>
+                {/* Below the sm breakpoint the decorative panel is hidden, so the
+                    monogram moves up here to keep the same visual cue. */}
+                <div className="flex items-center gap-2.5 sm:hidden">
+                  <span
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 font-display text-[11px] font-bold"
+                    style={{ color: certificate.accent }}
+                  >
+                    {certificate.monogram}
+                  </span>
+                  <p className="eyebrow">{certificate.kind}</p>
+                </div>
+                <p className="eyebrow hidden sm:block">{certificate.kind}</p>
                 <h3
                   id="certificate-modal-title"
                   className="mt-2 font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-xl"
@@ -117,7 +128,7 @@ export default function CertificateModal({ certificate, onClose }) {
             <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:px-7 sm:pb-7">
               {/* Full certificate preview (rendered in DOM — swap for an <img> if you upload a scan) */}
               <div
-                className="relative self-start overflow-hidden rounded-2xl border border-white/12 p-5"
+                className="relative hidden self-start overflow-hidden rounded-2xl border border-white/12 p-5 sm:block"
                 style={{
                   backgroundImage: `linear-gradient(155deg, ${certificate.accent}26, rgba(255,255,255,0.03) 55%), radial-gradient(120% 100% at 100% 100%, ${certificate.accent}18, transparent 60%)`,
                 }}
