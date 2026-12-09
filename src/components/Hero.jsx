@@ -1,4 +1,5 @@
 import Icon from "./Icons";
+import Portrait from "./Portrait";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import { heroStats, profile, socials } from "../data/portfolio";
@@ -90,8 +91,14 @@ export default function Hero() {
           <TiltCard className="glass spotlight rounded-[1.75rem] p-6 sm:p-7">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <span className="relative grid h-14 w-14 place-items-center rounded-2xl border border-white/15 bg-gradient-to-br from-white/15 to-white/[0.03] font-display text-lg font-bold tracking-tight text-ink">
-                  {profile.initials}
+                <span className="relative">
+                  <Portrait
+                    src={profile.photo}
+                    initials={profile.initials}
+                    alt={`Photo of ${profile.name}`}
+                    className="h-14 w-14 rounded-2xl text-lg"
+                    imgClassName="object-[center_20%]"
+                  />
                   <span
                     aria-hidden="true"
                     className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-night bg-emerald-400"

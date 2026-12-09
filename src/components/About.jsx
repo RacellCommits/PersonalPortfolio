@@ -1,7 +1,8 @@
 import Icon from "./Icons";
+import Portrait from "./Portrait";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { about } from "../data/portfolio";
+import { about, profile } from "../data/portfolio";
 
 /** Bento-style about + experience snapshot. */
 export default function About() {
@@ -148,10 +149,22 @@ export default function About() {
           {/* Quick facts */}
           <Reveal delay={190} className="md:col-span-2">
             <article className="glass glass-hover h-full rounded-3xl p-6 sm:p-7">
-              <h3 className="font-display text-base font-semibold tracking-tight text-ink">
-                At a glance
-              </h3>
-              <dl className="mt-5 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <Portrait
+                  src={profile.photo}
+                  initials={profile.initials}
+                  alt={`Photo of ${profile.name}`}
+                  className="h-16 w-16 rounded-2xl text-lg"
+                  imgClassName="object-[center_20%]"
+                />
+                <div className="min-w-0">
+                  <h3 className="font-display text-base font-semibold tracking-tight text-ink">
+                    At a glance
+                  </h3>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-haze">{profile.role}</p>
+                </div>
+              </div>
+              <dl className="mt-5 space-y-4 border-t border-white/10 pt-5">
                 {about.facts.map((fact) => (
                   <div key={fact.label}>
                     <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-haze">

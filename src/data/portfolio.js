@@ -27,6 +27,9 @@ export const profile = {
   // Two sentences max — this is the hero value proposition.
   valueProp:
     "I keep computers, servers and campus networks running, and I stay with students and staff until their technical problem is solved. Two years as technical staff at Laguna State Polytechnic University.",
+  /* Portrait photo. Drop the file at public/img/racell.png — until it exists the
+     "RC" monogram is shown instead, so the page never breaks. */
+  photo: publicUrl("img/racell.png"),
   email: "racellcelerio2014@gmail.com",
   phone: "+639481996309",
   phoneDisplay: "+63 948 199 6309",
