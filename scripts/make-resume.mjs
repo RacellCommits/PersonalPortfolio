@@ -63,10 +63,14 @@ rule();
 
 section("Profile");
 text(
-  "BS in Information Technology (Laguna State Polytechnic University, 2022), major in web and",
+  "Two years as technical staff at Laguna State Polytechnic University: campus servers and network",
   { size: 9.2, gray: 0.2 }
 );
-text("mobile application development. Two years as technical staff at the same university.", {
+text("equipment kept running, connectivity kept stable, and students and staff helped until their", {
+  size: 9.2,
+  gray: 0.2,
+});
+text("problem was solved. BS in Information Technology, 2022, major in web and mobile development.", {
   size: 9.2,
   gray: 0.2,
   gap: 16,
@@ -126,7 +130,11 @@ text("High School — Del Remedio National High School (2012-2016)", {
 });
 
 section("Skills");
-text("IT support: hardware maintenance, software installation, documentation", {
+text("IT support: hardware maintenance, software installation, network troubleshooting", {
+  size: 9.2,
+  gray: 0.28,
+});
+text("Servers and networks: server maintenance, network equipment, stable connectivity", {
   size: 9.2,
   gray: 0.28,
 });

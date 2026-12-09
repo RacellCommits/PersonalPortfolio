@@ -155,7 +155,8 @@ export const about = {
    -------------------------------------------------------------------------- */
 export const skillCategories = [
   { id: "all", label: "All", accent: "#e2e8f0" },
-  { id: "support", label: "IT & Media", accent: "#f9a8d4" },
+  { id: "support", label: "IT Support", accent: "#93c5fd" },
+  { id: "media", label: "Media", accent: "#f9a8d4" },
   { id: "frontend", label: "Frontend", accent: "#a5b4fc" },
   { id: "backend", label: "Backend", accent: "#67e8f9" },
   { id: "data", label: "Data", accent: "#6ee7b7" },
@@ -163,13 +164,18 @@ export const skillCategories = [
 ];
 
 export const skills = [
-  // IT support & media
+  // IT support, servers and networks
   { name: "Hardware maintenance", category: "support", abbr: "Hw", level: 88 },
   { name: "Software installation", category: "support", abbr: "Sw", level: 90 },
-  { name: "Video editing", category: "support", abbr: "Vd", level: 82 },
-  { name: "Photo editing", category: "support", abbr: "Ph", level: 80 },
+  { name: "Network troubleshooting", category: "support", abbr: "Nt", level: 86 },
+  { name: "Server maintenance", category: "support", abbr: "Sv", level: 84 },
+  { name: "User support", category: "support", abbr: "Us", level: 90 },
   { name: "Documentation", category: "support", abbr: "Doc", level: 85 },
   { name: "English communication", category: "support", abbr: "En", level: 88 },
+  // Photo and video work
+  { name: "Video editing", category: "media", abbr: "Vd", level: 82 },
+  { name: "Photo editing", category: "media", abbr: "Ph", level: 80 },
+  { name: "Motion graphics", category: "media", abbr: "Mg", level: 78 },
   // Frontend
   { name: "React", category: "frontend", abbr: "Re", level: 94 },
   { name: "TypeScript", category: "frontend", abbr: "TS", level: 91 },
