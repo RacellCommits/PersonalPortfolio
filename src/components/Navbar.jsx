@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon from "./Icons";
+import Portrait from "./Portrait";
 import { navLinks, profile } from "../data/portfolio";
 
 /**
@@ -63,9 +64,13 @@ export default function Navbar() {
             href="#top"
             className="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 transition-opacity hover:opacity-85"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-indigo-200 via-glow to-glow-2 font-display text-[13px] font-bold text-night">
-              {profile.initials}
-            </span>
+            <Portrait
+              src={profile.photo}
+              initials={profile.initials}
+              alt={`Photo of ${profile.name}`}
+              className="h-9 w-9 rounded-full text-[13px]"
+              imgClassName="object-[center_20%]"
+            />
             <span className="hidden font-display text-sm font-semibold tracking-[-0.01em] text-ink sm:block">
               {profile.name}
             </span>
