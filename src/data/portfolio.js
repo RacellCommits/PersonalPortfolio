@@ -204,6 +204,10 @@ export const skills = [
    `signatory` and `verifyUrl` are optional and only render when a document
    gives them, so nothing claims a detail that does not exist. `accent` tints
    the card.
+
+   `image` points at the scan of the certificate in /public/img/certificates.
+   Drop a file with that exact name there and the dialog shows the real scan;
+   while the file is missing the dialog keeps the drawn certificate panel.
    -------------------------------------------------------------------------- */
 export const certificates = [
   {
@@ -216,6 +220,7 @@ export const certificates = [
     reference: "TECH4ED_R4ALAG_DL-17-169",
     format: "Online, via Zoom",
     monogram: "DS",
+    image: publicUrl("img/certificates/data-science.png"),
     accent: "#6ee7b7",
     note: "Three-hour training on the core concepts of data science and analytics and how they are practised, run by the DICT Tech4ED project for Region IV-A (CALABARZON).",
     signatory: "Felix S. Tabanao, Jr. — Regional Director, Region IV-A",
@@ -231,6 +236,7 @@ export const certificates = [
     hours: "2-hour webinar",
     format: "Online, via Zoom",
     monogram: "DP",
+    image: publicUrl("img/certificates/data-privacy-cloud.png"),
     accent: "#67e8f9",
     note: "Two-hour webinar on keeping data private when it is stored and processed in the cloud.",
     signatory: "Engr. Pinky T. Jimenez, PECE, Ph.D. — Regional Director, DICT Region II",
@@ -264,6 +270,7 @@ export const certificates = [
     reference: "R9BST-2022-W018-1086",
     format: "Zoom and Facebook Live",
     monogram: "AE",
+    image: publicUrl("img/certificates/after-effects.png"),
     accent: "#f9a8d4",
     note: "Three-hour webinar on basic motion graphics in Adobe After Effects, run by the DICT Region IX and Basulta training division.",
   },
@@ -276,6 +283,7 @@ export const certificates = [
     hours: "3 training hours",
     reference: "TECH4EDLC2-DL-2022-0420-6209",
     monogram: "XL",
+    image: publicUrl("img/certificates/excel.png"),
     accent: "#facc15",
     note: "Second day of the three-day Digital Literacy Training of the DICT Region III Tech4ED project, worth three training hours.",
     signatory: "Engr. Reynaldo T. Sy — Director, DICT Region III",

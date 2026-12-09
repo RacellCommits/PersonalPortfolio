@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon from "./Icons";
 import { profile } from "../data/portfolio";
@@ -15,6 +15,11 @@ export default function CertificateModal({ certificate, onClose }) {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const isOpen = Boolean(certificate);
+
+  /* The scan is used only while its file loads, so a missing file quietly
+     leaves the drawn certificate panel in place. */
+  const [scanOk, setScanOk] = useState(true);
+  useEffect(() => setScanOk(true), [certificate?.id]);
 
   const handleKeyDown = useCallback(
     (event) => {
@@ -125,8 +130,31 @@ export default function CertificateModal({ certificate, onClose }) {
               </button>
             </div>
 
-            <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:px-7 sm:pb-7">
-              {/* Full certificate preview (rendered in DOM — swap for an <img> if you upload a scan) */}
+            <div className="grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto px-5 pb-5 sm:grid-cols-2 sm:items-start sm:px-7 sm:pb-7">
+              {/* Real scan of the certificate, when the file exists. */}
+              {certificate.image && scanOk ? (
+                <a
+                  href={certificate.image}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`Open the full scan of ${certificate.title}`}
+                  className="group block self-start overflow-hidden rounded-2xl border border-white/12 bg-white shadow-xl"
+                >
+                  <img
+                    src={certificate.image}
+                    alt={`Scanned certificate: ${certificate.title}`}
+                    onError={() => setScanOk(false)}
+                    className="block h-auto max-h-[120px] w-full object-contain sm:max-h-[52vh]"
+                  />
+                  <span className="flex items-center justify-center gap-1.5 bg-night/85 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-haze transition-colors group-hover:text-ink">
+                    Open full size
+                    <Icon name="arrowUpRight" className="h-2.5 w-2.5" />
+                  </span>
+                </a>
+              ) : null}
+
+              {/* Drawn panel, used only while no scan file is present. */}
+              {certificate.image && scanOk ? null : (
               <div
                 className="relative hidden self-start overflow-hidden rounded-2xl border border-white/12 p-5 sm:block"
                 style={{
@@ -162,6 +190,7 @@ export default function CertificateModal({ certificate, onClose }) {
                   </div>
                 </div>
               </div>
+              )}
 
               {/* Details */}
               <div className="flex flex-col">
